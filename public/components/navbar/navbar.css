@@ -1,3 +1,7 @@
+*{
+    box-sizing: border-box;
+}
+
 header {
     width: 100%;
     padding: 10px 0;
@@ -7,7 +11,7 @@ nav {
     width: 80%;
     max-height: 55px;
     margin: 10px auto;
-    padding: 10px 20px;
+    padding: 20px 30px;
     justify-content: space-between;
     align-items: center;
     background-color: var(--primary-color);
@@ -48,7 +52,7 @@ nav {
     cursor: pointer;
     color: var(--text-light);
     background-color: var(--button-primary);
-    padding: 10px 23px;
+    padding: 8px 20px;
     border-radius: 30px;
     font-family: inherit;
     font-size: 14px;
