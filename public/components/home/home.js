@@ -39,7 +39,7 @@ class home extends HTMLElement {
       </div>
 
       <img src="/phptodo/public/images/full-leaf.png" alt="" class="hero-leaf-top" />
-      <img src="/phptodo/public/images/leaf.png" alt="" class="hero-leaf-side" />
+      <img src="/phptodo/public/images/flower.png" alt="" class="hero-leaf-side" />
     </div>
   </section>
 </main>
