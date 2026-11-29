@@ -23,7 +23,7 @@ class register extends HTMLElement {
           <p>Start organizing your tasks today.</p>
         </header>
 
-        <form action="/backend/authentication/register.php" method="POST" class="login-form">
+        <form action="/phptodo/backend/authentication/register.php" method="POST" class="login-form">
           <div class="form-group">
             <label for="username">Username</label>
             <div class="input-form">

@@ -22,7 +22,7 @@ class login extends HTMLElement {
         <h1>Welcome back dearr !</h1>
         <p>Log in to continue your tasks.</p>
       </header>
-      <form action="/backend/authentication/login.php" method="POST" class="login-form">
+      <form action="/phptodo/backend/authentication/login.php" method="POST" class="login-form">
         <div class="form-group">
           <label for="email">Email</label>
           <div class="input-form">

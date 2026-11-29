@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__ . "/backend/database/config.php";
+require_once __DIR__ . "/phptodo/backend/database/config.php";
 
 if (isset($_POST['login'])) {
     $email = $_POST['email'] ?? null;
