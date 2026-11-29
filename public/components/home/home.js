@@ -30,13 +30,15 @@ class home extends HTMLElement {
       </div>
       <div class="hero-tagline">
         <p>
-          Sometimes a calm mind<br />
-          leads to a more focused you.
+          Sometimes a calm 
+          <br />
+          mind leads to a
+          <br /> more focused you.
         </p>
         <span></span>
       </div>
 
-      <img src="/phptodo/public/images/leaf.png" alt="" class="hero-leaf-top" />
+      <img src="/phptodo/public/images/full-leaf.png" alt="" class="hero-leaf-top" />
       <img src="/phptodo/public/images/leaf.png" alt="" class="hero-leaf-side" />
     </div>
   </section>
