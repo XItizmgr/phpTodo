@@ -9,7 +9,10 @@
 </head>
 
 <body>
+    <nav-bar></nav-bar>
     <register-page></register-page>
+    
+    <script type="module" src="public/components/navbar/navbar.js"></script>
     <script type="module" src="public/components/authentication/register.js"></script>
 </body>
 

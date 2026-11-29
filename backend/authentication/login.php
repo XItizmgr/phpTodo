@@ -1,33 +1,50 @@
 <?php
+
 session_start();
-require_once __DIR__ . "/phptodo/backend/database/config.php";
+
+require_once __DIR__ . '/../database/config.php';
 
 if (isset($_POST['login'])) {
-    $email = $_POST['email'] ?? null;
-    $password = $_POST['password'] ?? null;
 
-    $query = $connection->prepare("SELECT * FROM users where email = ?");
-    $query->bind_param('s', $email);
-    $query->execute();
-
-    $result = $query->get_result();
-
-    $user = $result->num_rows > 0 ? $result->fetch_assoc() : null;
-
-    if ($user && password_verify($password, $user['password'])) {
-        $_SESSION['name'] = $user['username'];
+    $email = trim($_POST['email'] ?? "");
+    $password = $_POST['password'] ?? "";
+    if (empty($email) || empty($password)) {
         $_SESSION['alerts'][] = [
-            'type' => 'success',
-            'message' => 'login successfull'
+            'type' => 'error',
+            'message' => 'Email and password are required.'
         ];
+        $_SESSION['active-form'] = 'login';
+
     } else {
-        $_SESSION['alert'][] = [
-            'type' => "error",
-            'message' => "incorect passowrd or email."
-        ];
-        $_SESSION["active-form"] = 'login';
+        $query = $connection->prepare(
+            "SELECT username, password FROM users WHERE email = ?"
+        );
+        $query->bind_param('s', $email);
+        $query->execute();
+        $result = $query->get_result();
+        $user = $result->fetch_assoc();
+        if ($user && password_verify($password, $user['password'])) {
+            session_regenerate_id(true);
+            $_SESSION['name'] = $user['username'];
+            $_SESSION['alerts'][] = [
+                'type' => 'success',
+                'message' => 'Login successful!'
+            ];
+
+        } else {
+            $_SESSION['alerts'][] = [
+                'type' => 'error',
+                'message' => 'Incorrect email or password.'
+            ];
+            $_SESSION['active-form'] = 'login';
+        }
+        $query->close();
     }
-    header('location : index.php');
+    header("Location: /PhpTodo/index.php");
+    exit();
+
+} else {
+    header("Location: /PhpTodo/index.php");
     exit();
 }
 

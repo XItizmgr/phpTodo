@@ -68,7 +68,7 @@ class register extends HTMLElement {
             </div>
           </div>
 
-          <button class="login-btn" type="submit">Create Account</button>
+          <button class="login-btn" type="submit" name="register"> Create Account</button>
         </form>
 
         <div class="register-des">

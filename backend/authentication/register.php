@@ -2,9 +2,8 @@
 
 session_start();
 
-require_once __DIR__ . "/phptodo/backend/database/config.php";
+require_once __DIR__ . '/../database/config.php';
 if (isset($_POST["register"])) {
-
     $username = trim($_POST["username"] ?? "");
     $email = trim($_POST["email"] ?? "");
     $password = $_POST["password"] ?? "";
@@ -80,17 +79,14 @@ if (isset($_POST["register"])) {
                 $_SESSION["active-form"] = "register";
             }
             $query2->close();
-
         }
         $query->close();
-
     }
-
 } else {
-    header("Location: index.php");
+    header("Location: /PhpTodo/index.php");
     exit();
 }
-header("Location: index.php");
+header("Location: /PhpTodo/index.php");
 exit();
 
 ?>

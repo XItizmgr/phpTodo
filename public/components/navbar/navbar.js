@@ -1,11 +1,11 @@
 class Navbar extends HTMLElement {
-    constructor(){
-        super();
-        this.attachShadow({mode:"open"})
-    }
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" })
+  }
 
-    connectedCallback() {
-        this.shadowRoot.innerHTML = `
+  connectedCallback() {
+    this.shadowRoot.innerHTML = `
         <link rel="stylesheet" href = "public/components/navbar/navbar.css"/>
         <header>
       <nav>
@@ -13,7 +13,7 @@ class Navbar extends HTMLElement {
           <span class="logo">XITIZ</span>
         </div>
         <ul class="nav-lists">
-          <li><a class="nav-list" href="#home">Home</a></li>
+          <li><a class="nav-list" href="index.php">Home</a></li>
           <li><a class="nav-list" href="#mytask">My task</a></li>
         </ul>
         <button class="nav-btn">Log in</button>
@@ -21,8 +21,14 @@ class Navbar extends HTMLElement {
     </header>
 
         `
-    }
+    const login = this.shadowRoot.querySelector(".nav-btn");
+
+    login.addEventListener("click", () => {
+      window.location.href = "/phptodo/login.php";
+    });
+  }
+
 }
 
-customElements.define("nav-bar",Navbar)
+customElements.define("nav-bar", Navbar)
 

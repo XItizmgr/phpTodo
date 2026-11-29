@@ -54,7 +54,7 @@ class login extends HTMLElement {
 
           <a href="#" class="forget-password"> Forget password </a>
         </div>
-        <button class="login-btn" type="submit">Log in</button>
+        <button class="login-btn" type="submit" name="login">Log in</button>
       </form>
       <div class="register-des">
         <p>Don't have an account ? Create one</p>
