@@ -1,34 +1,28 @@
-<link rel="stylesheet" href="/phptodo/public/components/home/home.css" />
-
-<main class="home-page">
-  <section class="hero">
-    <div class="hero-eyebrow">
-      <span>A LITTLE</span>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<main class="dashboard">
+  <section class="page-heading">
+    <div class="heading-text">
+      <h1>My Tasks</h1>
     </div>
-    <h1 class="hero-title">PROGRESS<span>.</span></h1>
-    <div class="hero-art">
-      <div class="hero-art-bg"></div>
-      <img src="/phptodo/public/images/flower-line.png" alt="" class="hero-flower" />
-      <div class="hero-content">
-        <p>
-          Organize your daily<br />
-          thoughts and plan your<br />
-          day with us. XITIZ.
-        </p>
-        <div class="hero-actions">
-          <a href="/phptodo/register.php" class="btn-primary"> Register </a>
-        </div>
+  </section>
+  <section class="tasks-grid">
+    <aside class="sidebar">
+      <h3>
+        <i class="fa-solid fa-filter"></i>
+        Filter Tasks
+      </h3>
+      <div class="filter-list">
+        <button class="filter active">
+          <i class="fa-solid fa-border-all"></i>
+          <span>All Tasks</span>
+          <span class="count">6</span>
+        </button>
+        <button class="filter">
+            <i></i>
+            <span>Active</span>
+            <span class="count">1</span>
+        </button>
       </div>
-      <div class="hero-tagline">
-        <p>
-          Sometimes a calm mind<br />
-          leads to a more focused you.
-        </p>
-        <span></span>
-      </div>
-
-      <img src="/phptodo/public/images/leaf.png" alt="" class="hero-leaf-top" />
-      <img src="/phptodo/public/images/leaf.png" alt="" class="hero-leaf-side" />
-    </div>
+    </aside>
   </section>
 </main>
