@@ -10,10 +10,12 @@
   width: 100%;
   max-width: 90%;
   margin: 38px auto;
+  margin: 0 auto;
 }
 
 .page-heading {
-  padding: 15px 10px 25px;
+  padding: 0 100px;
+  font-family: 'Courier New', Courier, monospace;
 }
 
 .heading-text h1 {
@@ -23,6 +25,9 @@
   color: var(--primary-color);
 }
 .tasks-layout {
+  width: 100%;
+  max-width: 90%; 
+  margin: 0 auto;
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
   gap: 25px;
@@ -135,7 +140,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 8px 12px 8px 22px;
+  padding: 0 12px;
   margin-bottom: 20px;
   background: var(--background-card);
   border: 1px solid var(--border-color);
