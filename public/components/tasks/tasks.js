@@ -36,7 +36,7 @@ class tasks extends HTMLElement {
               <span class="count">4</span>
             </button>
             <button class="filter">
-              <i class="fa-regular fa-circle-exclamation"></i>
+              <i class="fa-solid fa-circle-exclamation"></i>
               <span>Overdue</span>
               <span class="count">1</span>
             </button>
@@ -49,7 +49,7 @@ class tasks extends HTMLElement {
           </div>
 
           <div class="sidebar-decoration">
-            <img src="assets/sidebar-leaves.png" alt="" />
+            <img src="/phptodo/public/images/full-leaf.png" alt="" />
           </div>
         </aside>
         <section class="task-content">
@@ -83,10 +83,11 @@ class tasks extends HTMLElement {
                 <i class="fa-regular fa-trash-can"></i>
               </button>
             </article>
+            </div>
           <footer class="task-footer">
             <p>Showing 1–6 of 6 tasks</p>
 
-            <div class="pagination">
+            <div class="page">
               <button aria-label="Previous page">
                 <i class="fa-solid fa-chevron-left"></i>
               </button>
@@ -99,8 +100,7 @@ class tasks extends HTMLElement {
         </section>
       </section>
     </main>
-  </body>
-</html>
+
 
         
         `
