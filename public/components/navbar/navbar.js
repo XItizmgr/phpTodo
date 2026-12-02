@@ -14,7 +14,7 @@ class Navbar extends HTMLElement {
         </div>
         <ul class="nav-lists">
           <li><a class="nav-list" href="index.php">Home</a></li>
-          <li><a class="nav-list" href="#mytask">My task</a></li>
+          <li><a class="nav-list" href="mytasks.php">My task</a></li>
         </ul>
         <button class="nav-btn">Log in</button>
       </nav>

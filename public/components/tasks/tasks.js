@@ -1,11 +1,11 @@
-class tasks extends HTMLElement{
-    constructor(){
+class tasks extends HTMLElement {
+    constructor() {
         super();
-        this.attachShadow({mode:"open"})
+        this.attachShadow({ mode: "open" })
     }
-    connectedCallback(){
+    connectedCallback() {
         this.shadowRoot.innerHTML = `
-            
+       <link rel="stylesheet" href = "public/components/tasks/tasks.css"/>     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <main class="dashboard">
       <section class="page-heading">
@@ -106,4 +106,4 @@ class tasks extends HTMLElement{
         `
     }
 }
-customElements.define("task-page",tasks)
+customElements.define("task-page", tasks)
