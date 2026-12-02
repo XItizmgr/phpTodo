@@ -8,10 +8,9 @@ class Tasks extends HTMLElement {
     this.shadowRoot.innerHTML = `
     <link rel="stylesheet" href="public/components/tasks/tasks.css" />
 <main class="dashboard">
-  <img src="/phptodo/public/images/Firefly.jpg" alt="" class="decor decor-top-left" />
+  <img src="/phptodo/public/images/Firefly.png" alt="" class="decor decor-top-left" />
   <img src="/phptodo/public/images/flower-line.png" alt="" class="decor decor-top-right-flower" />
-  <img src="/phptodo/public/images/left-leaf.png" alt="" class="decor decor-top-right-leaf" />
-  <img src="/phptodo/public/images/left-leaf.png" alt="" class="decor decor-bottom-left" />
+  <img src="/phptodo/public/images/full-leaf.png" alt="" class="decor decor-part" />
 
   <section class="page-heading">
     <div class="heading-text">
@@ -68,9 +67,7 @@ class Tasks extends HTMLElement {
           <span class="count">1</span>
         </button>
       </div>
-      <div class="sidebar-decoration">
-        <img src="/phptodo/public/images/full-leaf.png" alt="" />
-      </div>
+    
     </aside>
     <section class="task-content">
       <div class="add-task-bar">

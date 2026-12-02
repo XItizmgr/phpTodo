@@ -4,7 +4,7 @@
   font-family: "Plus Jakarta Sans", "Open Sans", sans-serif;
   color: var(--text-primary, #2b3026);
   position: relative;
-  overflow-x: clip;
+  overflow: hidden;
 }
 
 * {
@@ -18,7 +18,7 @@
   width: 100%;
   max-width: 1360px;
   margin: 0 auto;
-  padding: 28px 48px 56px;
+  padding: 0 48px;
 }
 .decor {
   position: absolute;
@@ -27,29 +27,38 @@
   z-index: 0;
 }
 .decor-top-left {
-  top: -10px;
-  left: -35px;
+  top: -100px;
+  left: -70px;
+  right: 0px;
   width: 240px;
-  transform: rotate(18deg);
-  filter: invert(1) contrast(1.05);
+
   mix-blend-mode: multiply;
-  opacity: 0.78;
 }
 
 .decor-top-right-flower {
-  top: -18px;
-  right: 95px;
+  top: -30px;
+  right: -75px;
+  transform: rotate(18deg);
   width: 230px;
   mix-blend-mode: multiply;
   opacity: 0.85;
 }
 .decor-top-right-leaf {
-  top: 25px;
-  right: -30px;
+  top: -30px;
+  left: 230px;
   width: 250px;
-  transform: rotate(-14deg);
+  /* background-color: rebeccapurple; */
+  /* transform: rotatey(180deg); */
   mix-blend-mode: multiply;
   opacity: 0.9;
+}
+.decor-part{
+   bottom: 10px;
+  right: -60px;
+  width: 210px;
+transform: rotate(40deg);
+  mix-blend-mode: multiply;
+  
 }
 .decor-bottom-left {
   bottom: 10px;
@@ -235,7 +244,9 @@
   background: #fcfaf5;
   border: 1px solid rgba(196, 190, 176, 0.65);
   border-radius: 30px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .input-wrapper:focus-within {
@@ -282,7 +293,9 @@
   white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(68, 80, 58, 0.2);
-  transition: background 0.2s ease, transform 0.15s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
 }
 
 .add-btn svg {
@@ -310,7 +323,9 @@
   background: #fcfaf5;
   border: 1px solid rgba(196, 190, 176, 0.5);
   border-radius: 18px;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .task-row:hover {
@@ -326,7 +341,9 @@
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
 }
 
 .task-check:hover {
@@ -387,7 +404,9 @@
   background: transparent;
   color: var(--text-secondary, #5c6354);
   cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
 }
 
 .task-action svg {
