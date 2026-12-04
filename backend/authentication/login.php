@@ -17,7 +17,7 @@ if (isset($_POST['login'])) {
 
     } else {
         $query = $connection->prepare(
-            "SELECT username, password FROM users WHERE email = ?"
+            "SELECT username,id, password FROM users WHERE email = ?"
         );
         $query->bind_param('s', $email);
         $query->execute();
@@ -26,6 +26,7 @@ if (isset($_POST['login'])) {
         if ($user && password_verify($password, $user['password'])) {
             session_regenerate_id(true);
             $_SESSION['name'] = $user['username'];
+            $_SESSION['user_id'] = $user['id'];
             $_SESSION['alerts'][] = [
                 'type' => 'success',
                 'message' => 'Login successful!'
