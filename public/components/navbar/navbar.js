@@ -24,7 +24,7 @@ class Navbar extends HTMLElement {
     const login = this.shadowRoot.querySelector(".nav-btn");
 
     login.addEventListener("click", () => {
-      window.location.href = "/phptodo/login.php";
+      window.location.href = "/PhpTodo/login.php";
     });
   }
 

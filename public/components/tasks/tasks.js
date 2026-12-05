@@ -113,7 +113,70 @@ class Tasks extends HTMLElement {
     });
 }
 async addTask(input) {
-  
+  const title  = input.value.trim();
+  if (title==="") {
+    alert("Please enter a task.")
+    return;
+    
+  }
+  const formData = new formData();
+  formData.append("title",title)
+  const response = await fetch("backend/tasks/add_task.php",{
+    method:"POST",
+    body:"formData"
+  })
+  const result = await response.json();
+
+  if(result.success){
+    input.value = "";
+    this.loadTasks();
+  }else{
+    alert(result.message)
+  }
+}
+
+async loadTasks() {
+  const response = await fetch('backend/tasks/get_tasks.php')
+  const tasks = await response.json();
+
+  const tasklist = this.shadowRoot.querySelector(".task-list");
+  tasklist.innerHTML = '';
+
+  tasks.forEach(task => {
+    tasklist.innerHTML += `
+     <article class="task-row">
+          <button class="task-check" aria-label="Mark complete"></button>
+          <div class="task-info">
+            <h3>${task.title}</h3>
+          </div>
+          <div class="task-date">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>${task.created_at}</span>
+          </div>
+          <div class="task-actions-group">
+            <button class="task-action" aria-label="Edit task">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+              </svg>
+            </button>
+
+            <button class="task-action delete" aria-label="Delete task">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <line x1="10" y1="11" x2="10" y2="17" />
+                <line x1="14" y1="11" x2="14" y2="17" />
+              </svg>
+            </button>
+          </div>
+        </article>
+    `
+  });
   
 }
 }

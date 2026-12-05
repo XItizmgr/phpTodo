@@ -362,12 +362,6 @@ transform: rotate(40deg);
   font-size: 15.5px;
   font-weight: 600;
 }
-
-.task-info p {
-  color: var(--text-secondary, #6b7263);
-  font-size: 13.5px;
-}
-
 .task-date {
   min-width: 145px;
   display: flex;
