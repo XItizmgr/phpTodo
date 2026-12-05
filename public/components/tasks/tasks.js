@@ -8,9 +8,9 @@ class Tasks extends HTMLElement {
     this.shadowRoot.innerHTML = `
     <link rel="stylesheet" href="public/components/tasks/tasks.css" />
 <main class="dashboard">
-  <img src="/phptodo/public/images/Firefly.png" alt="" class="decor decor-top-left" />
-  <img src="/phptodo/public/images/flower-line.png" alt="" class="decor decor-top-right-flower" />
-  <img src="/phptodo/public/images/full-leaf.png" alt="" class="decor decor-part" />
+  <img src="/PhpTodo/public/images/Firefly.png" alt="" class="decor decor-top-left" />
+  <img src="/PhpTodo/public/images/flower-line.png" alt="" class="decor decor-top-right-flower" />
+  <img src="/PhpTodo/public/images/full-leaf.png" alt="" class="decor decor-part" />
 
   <section class="page-heading">
     <div class="heading-text">
@@ -83,38 +83,7 @@ class Tasks extends HTMLElement {
         </button>
       </div>
       <div class="task-list">
-        <article class="task-row">
-          <button class="task-check" aria-label="Mark complete"></button>
-          <div class="task-info">
-            <h3>Finish PHP project</h3>
-            <p>Complete the todo app with all features</p>
-          </div>
-          <div class="task-date">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="3" y1="10" x2="21" y2="10" />
-            </svg>
-            <span>Nov 25, 2025</span>
-          </div>
-          <div class="task-actions-group">
-            <button class="task-action" aria-label="Edit task">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
-              </svg>
-            </button>
-
-            <button class="task-action delete" aria-label="Delete task">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="3 6 5 6 21 6" />
-                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                <line x1="10" y1="11" x2="10" y2="17" />
-                <line x1="14" y1="11" x2="14" y2="17" />
-              </svg>
-            </button>
-          </div>
-        </article>
+       
       </div>
       <footer class="task-footer">
         <p>Showing 1–6 of 6 tasks</p>
@@ -133,7 +102,20 @@ class Tasks extends HTMLElement {
 </main>
 
     `;
+    this.setupTasks();
   }
+ setupTasks() {
+    const input = this.shadowRoot.querySelector(".input-wrapper input");
+    const addbtn = this.shadowRoot.querySelector(".add-btn");
+
+    addbtn.addEventListener("click", () => {
+        this.addTask(input);
+    });
+}
+async addTask(input) {
+  
+  
+}
 }
 
 customElements.define("task-page", Tasks);
