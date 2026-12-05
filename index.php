@@ -1,3 +1,8 @@
+<?php
+session_start();
+
+
+?>
 <!doctype html>
 <html lang="en">
 
@@ -9,7 +14,7 @@
 </head>
 
 <body>
-  <nav-bar></nav-bar>
+  <nav-bar username="<?= htmlspecialchars($_SESSION['name'] ?? '') ?>"></nav-bar>
   <home-page></home-page>
 
   <script type="module" src="public/components/navbar/navbar.js"></script>

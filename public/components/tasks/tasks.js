@@ -50,22 +50,6 @@ class Tasks extends HTMLElement {
           <span>Completed</span>
           <span class="count">4</span>
         </button>
-        <button class="filter overdue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9" />
-            <line x1="12" y1="8" x2="12" y2="12" />
-            <line x1="12" y1="16" x2="12.01" y2="16" />
-          </svg>
-          <span>Overdue</span>
-          <span class="count">1</span>
-        </button>
-        <button class="filter">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-          </svg>
-          <span>Important</span>
-          <span class="count">1</span>
-        </button>
       </div>
     
     </aside>
@@ -104,46 +88,50 @@ class Tasks extends HTMLElement {
     `;
     this.setupTasks();
   }
- setupTasks() {
+  setupTasks() {
     const input = this.shadowRoot.querySelector(".input-wrapper input");
     const addbtn = this.shadowRoot.querySelector(".add-btn");
 
     addbtn.addEventListener("click", () => {
-        this.addTask(input);
+      this.addTask(input);
     });
-}
-async addTask(input) {
-  const title  = input.value.trim();
-  if (title==="") {
-    alert("Please enter a task.")
-    return;
-    
-  }
-  const formData = new formData();
-  formData.append("title",title)
-  const response = await fetch("backend/tasks/add_task.php",{
-    method:"POST",
-    body:"formData"
-  })
-  const result = await response.json();
-
-  if(result.success){
-    input.value = "";
     this.loadTasks();
-  }else{
-    alert(result.message)
   }
-}
+  async addTask(input) {
+    const title = input.value.trim();
 
-async loadTasks() {
-  const response = await fetch('backend/tasks/get_tasks.php')
-  const tasks = await response.json();
+    if (title === "") {
+      alert("Please enter a task.");
+      return;
+    }
 
-  const tasklist = this.shadowRoot.querySelector(".task-list");
-  tasklist.innerHTML = '';
+    const formData = new FormData();
+    formData.append("title", title);
 
-  tasks.forEach(task => {
-    tasklist.innerHTML += `
+    const response = await fetch("backend/tasks/add_tasks.php", {
+      method: "POST",
+      body: formData
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      input.value = "";
+      this.loadTasks();
+    } else {
+      alert(result.message);
+    }
+  }
+
+  async loadTasks() {
+    const response = await fetch('backend/tasks/get_tasks.php')
+    const tasks = await response.json();
+
+    const tasklist = this.shadowRoot.querySelector(".task-list");
+    tasklist.innerHTML = '';
+
+    tasks.forEach(task => {
+      tasklist.innerHTML += `
      <article class="task-row">
           <button class="task-check" aria-label="Mark complete"></button>
           <div class="task-info">
@@ -176,9 +164,9 @@ async loadTasks() {
           </div>
         </article>
     `
-  });
-  
-}
+    });
+
+  }
 }
 
 customElements.define("task-page", Tasks);
