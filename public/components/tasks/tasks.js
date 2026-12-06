@@ -88,13 +88,19 @@ class Tasks extends HTMLElement {
     `;
     this.setupTasks();
   }
+
   setupTasks() {
     const input = this.shadowRoot.querySelector(".input-wrapper input");
     const addbtn = this.shadowRoot.querySelector(".add-btn");
-
     addbtn.addEventListener("click", () => {
       this.addTask(input);
     });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        this.addTask(input);
+      }
+    });
+
     this.loadTasks();
   }
   async addTask(input) {
@@ -121,6 +127,7 @@ class Tasks extends HTMLElement {
     } else {
       alert(result.message);
     }
+
   }
 
   async loadTasks() {
@@ -226,6 +233,15 @@ class Tasks extends HTMLElement {
     });
 
     input.focus();
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        this.saveTask(taskId, input.value);
+      }
+
+      if (event.key === "Escape") {
+        this.loadTasks();
+      }
+    });
   }
 
   async saveTask(taskId, newTitle) {

@@ -484,3 +484,36 @@
   width: 16px;
   height: 16px;
 }
+
+.edit-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: #fff;
+  border: 1px solid var(--secondary-color);
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.edit-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(66, 76, 61, 0.1);
+}
+
+.save-edit,
+.cancel-edit {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
