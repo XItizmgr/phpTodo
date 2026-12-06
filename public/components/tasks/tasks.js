@@ -104,6 +104,19 @@ class Tasks extends HTMLElement {
     this.shadowRoot.querySelector("#completed-count").textContent = completed;
 
   }
+  filterTasks() {
+    let filteredTasks = this.tasks;
+    if (this.currentFilter === "active") {
+      filteredTasks = this.tasks.filter(
+        task => Number(task.is_complete) === 0
+      );
+    } else if (this.currentFilter === "completed") {
+      filteredTasks = this.tasks.filter(
+        task => Number(task.is_complete) === 1
+      );
+    }
+    this.displayTasks(filteredTasks);
+  }
 
   setupTasks() {
     const input = this.shadowRoot.querySelector(".input-wrapper input");
@@ -118,6 +131,20 @@ class Tasks extends HTMLElement {
     });
 
     this.loadTasks();
+    const filters = this.shadowRoot.querySelectorAll(".filter");
+    filters.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filters.forEach(filter => filter.classList.remove("active"));
+        btn.classList.add("active");
+        const filterName = btn.querySelector("span").textContent.trim();
+        this.currentFilter = filterName.toLowerCase() === "all tasks"
+          ? "all"
+          : filterName.toLowerCase();
+        this.filterTasks();
+      })
+    })
+
+
   }
   async addTask(input) {
     const title = input.value.trim();
