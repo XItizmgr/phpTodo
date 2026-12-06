@@ -335,6 +335,9 @@
 .task-check {
   width: 24px;
   height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   flex-shrink: 0;
   border: 2px solid var(--secondary-color, #8c9682);
   border-radius: 50%;
@@ -467,7 +470,17 @@
   border-color: var(--primary-color, #44503a);
 }
 
-.task-row.completed{
+.task-row.completed {
   text-decoration: line-through;
   opacity: 0.5;
+}
+.task-row.completed .task-check {
+  background-color: var(--button-primary);
+  border-color: var(--button-primary);
+  color: white;
+}
+
+.task-check svg {
+  width: 16px;
+  height: 16px;
 }

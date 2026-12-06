@@ -133,7 +133,15 @@ class Tasks extends HTMLElement {
     tasks.forEach(task => {
       tasklist.innerHTML += `
      <article class="task-row ${Number(task.is_complete) === 1 ? 'completed' : ''}" data-id="${task.id}">
-          <button class="task-check" aria-label="Mark complete" data-id="${task.id}"></button>
+          <button class="task-check"  aria-label="Mark complete" data-id="${task.id}">
+            ${Number(task.is_complete) === 1 ? `
+               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            ` : ''}
+            </button>
           <div class="task-info">
             <h3>${task.title}</h3>
           </div>
@@ -147,7 +155,7 @@ class Tasks extends HTMLElement {
             <span>${task.created_at}</span>
           </div>
           <div class="task-actions-group">
-            <button class="task-action" aria-label="Edit task">
+            <button class="task-action edit" aria-label="Edit task" data-id="${task.id}"${Number(task.is_complete) === 1 ? 'disabled' : ''}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
               </svg>
@@ -174,13 +182,71 @@ class Tasks extends HTMLElement {
     tasklist.querySelectorAll(".task-check").forEach(button => {
       button.addEventListener("click", () => {
         const taskId = button.dataset.id;
-        this.CompleteTask(taskId);
+        this.completeTask(taskId);
+      });
+    });
+    tasklist.querySelectorAll(".edit").forEach(button => {
+      button.addEventListener("click", () => {
+        const taskId = button.dataset.id;
+        this.editTask(taskId);
       });
     });
   }
-  async CompleteTask(tasksId) {
+
+  editTask(taskId) {
+    const taskRow = this.shadowRoot.querySelector(
+      `.task-row[data-id="${taskId}"]`
+    );
+
+    if (taskRow.classList.contains("completed")) return;
+
+    const taskTitle = taskRow.querySelector(".task-info h3");
+    const oldTitle = taskTitle.textContent;
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.value = oldTitle;
+    input.classList.add("edit-input");
+
+    taskTitle.replaceWith(input);
+
+    const actions = taskRow.querySelector(".task-actions-group");
+
+    actions.innerHTML = `
+    <button class="save-edit">Save</button>
+    <button class="cancel-edit">Cancel</button>
+  `;
+
+    actions.querySelector(".save-edit").addEventListener("click", () => {
+      this.saveTask(taskId, input.value);
+    });
+
+    actions.querySelector(".cancel-edit").addEventListener("click", () => {
+      this.loadTasks();
+    });
+
+    input.focus();
+  }
+
+  async saveTask(taskId, newTitle) {
     const formData = new FormData();
-    formData.append("id", tasksId);
+    formData.append("id", taskId)
+    formData.append("title", newTitle.trim())
+    const response = await fetch("backend/tasks/edit_tasks.php", {
+      method: "POST",
+      body: formData
+    });
+    const result = await response.json();
+    if (result.success) {
+      this.loadTasks();
+    } else {
+      alert(result.message);
+    }
+  }
+
+  async completeTask(taskId) {
+    const formData = new FormData();
+    formData.append("id", taskId);
     const response = await fetch("backend/tasks/complete_tasks.php", {
       method: "POST",
       body: formData
