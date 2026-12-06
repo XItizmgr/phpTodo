@@ -132,7 +132,7 @@ class Tasks extends HTMLElement {
 
     tasks.forEach(task => {
       tasklist.innerHTML += `
-     <article class="task-row">
+     <article class="task-row" data-id="${task.id}">
           <button class="task-check" aria-label="Mark complete"></button>
           <div class="task-info">
             <h3>${task.title}</h3>
@@ -153,7 +153,7 @@ class Tasks extends HTMLElement {
               </svg>
             </button>
 
-            <button class="task-action delete" aria-label="Delete task">
+            <button class="task-action delete" aria-label="Delete task" data-id="${task.id}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="3 6 5 6 21 6" />
                 <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
@@ -165,8 +165,34 @@ class Tasks extends HTMLElement {
         </article>
     `
     });
+    tasklist.querySelectorAll(".delete").forEach(button => {
+      button.addEventListener("click", () => {
+        const taskId = button.dataset.id;
+        this.deleteTask(taskId);
+      });
+    });
+
 
   }
+  async deleteTask(taskId) {
+    const confirmDelete = confirm("Are you sure you want to delete this task?");
+    if (!confirmDelete) {
+      return;
+    }
+    const formData = new FormData();
+    formData.append("id", taskId);
+    const response = await fetch("backend/tasks/delete_tasks.php", {
+      method: "POST",
+      body: formData
+    });
+    const result = await response.json();
+    if (result.success) {
+      this.loadTasks();
+    } else {
+      alert(result.message);
+    }
+  }
+
 }
 
 customElements.define("task-page", Tasks);
