@@ -2,8 +2,10 @@ class Tasks extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-  }
 
+    this.tasks = [];
+    this.currentFilter = "all";
+  }
   connectedCallback() {
     this.shadowRoot.innerHTML = `
     <link rel="stylesheet" href="public/components/tasks/tasks.css" />
@@ -35,12 +37,12 @@ class Tasks extends HTMLElement {
             <rect x="3" y="14" width="7" height="7" rx="1" />
           </svg>
           <span>All Tasks</span>
-          <span class="count">6</span>
+          <span class="count" id = "all-count">0</span>
         </button>
         <button class="filter">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /></svg>
           <span>Active</span>
-          <span class="count">1</span>
+          <span class="count" id="active-count">0</span>
         </button>
         <button class="filter">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -48,7 +50,7 @@ class Tasks extends HTMLElement {
             <polyline points="22 4 12 14.01 9 11.01" />
           </svg>
           <span>Completed</span>
-          <span class="count">4</span>
+          <span class="count" id="completed-count">0</span>
         </button>
       </div>
     
@@ -87,6 +89,20 @@ class Tasks extends HTMLElement {
 
     `;
     this.setupTasks();
+  }
+  updateTasksCounts() {
+    const total = this.tasks.length
+    const active = this.tasks.filter(
+      task => Number(task.is_complete) === 0
+    ).length
+
+    const completed = this.tasks.filter(task =>
+      Number(task.is_complete) === 1
+    ).length;
+    this.shadowRoot.querySelector("#all-count").textContent = total;
+    this.shadowRoot.querySelector("#active-count").textContent = active;
+    this.shadowRoot.querySelector("#completed-count").textContent = completed;
+
   }
 
   setupTasks() {
@@ -133,6 +149,8 @@ class Tasks extends HTMLElement {
   async loadTasks() {
     const response = await fetch('backend/tasks/get_tasks.php')
     const tasks = await response.json();
+    this.tasks = tasks
+    this.updateTasksCounts();
 
     const tasklist = this.shadowRoot.querySelector(".task-list");
     tasklist.innerHTML = '';
