@@ -71,18 +71,6 @@ class Tasks extends HTMLElement {
       <div class="task-list">
        
       </div>
-      <footer class="task-footer">
-        <p>Showing 1–6 of 6 tasks</p>
-        <div class="page">
-          <button aria-label="Previous page">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
-          </button>
-          <button class="current-page">1</button>
-          <button aria-label="Next page">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
-          </button>
-        </div>
-      </footer>
     </section>
   </section>
 </main>
@@ -146,6 +134,78 @@ class Tasks extends HTMLElement {
 
 
   }
+
+  displayTasks(tasks) {
+    const tasklist = this.shadowRoot.querySelector(".task-list");
+    tasklist.innerHTML = '';
+    
+
+    tasks.forEach(task => {
+      tasklist.innerHTML += `
+     <article class="task-row ${Number(task.is_complete) === 1 ? 'completed' : ''}" data-id="${task.id}">
+          <button class="task-check" aria-label="Mark complete" data-id="${task.id}">
+            ${Number(task.is_complete) === 1 ? `
+               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            ` : ''}
+            </button>
+          <div class="task-info">
+            <h3>${task.title}</h3>
+          </div>
+          <div class="task-date">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>${task.created_at}</span>
+          </div>
+          <div class="task-actions-group">
+            <button class="task-action edit" aria-label="Edit task" data-id="${task.id}" ${Number(task.is_complete) === 1 ? 'disabled' : ''}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+              </svg>
+            </button>
+
+            <button class="task-action delete" aria-label="Delete task" data-id="${task.id}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <line x1="10" y1="11" x2="10" y2="17" />
+                <line x1="14" y1="11" x2="14" y2="17" />
+              </svg>
+            </button>
+          </div>
+        </article>
+    `;
+    });
+
+    tasklist.querySelectorAll(".delete").forEach(button => {
+      button.addEventListener("click", () => {
+        const taskId = button.dataset.id;
+        this.deleteTask(taskId);
+      });
+    });
+
+    tasklist.querySelectorAll(".task-check").forEach(button => {
+      button.addEventListener("click", () => {
+        const taskId = button.dataset.id;
+        this.completeTask(taskId);
+      });
+    });
+
+    tasklist.querySelectorAll(".edit").forEach(button => {
+      button.addEventListener("click", () => {
+        const taskId = button.dataset.id;
+        this.editTask(taskId);
+      });
+    });
+  }
+
   async addTask(input) {
     const title = input.value.trim();
 
@@ -173,77 +233,15 @@ class Tasks extends HTMLElement {
 
   }
 
+
   async loadTasks() {
-    const response = await fetch('backend/tasks/get_tasks.php')
+    const response = await fetch('backend/tasks/get_tasks.php');
     const tasks = await response.json();
-    this.tasks = tasks
+    this.tasks = tasks;
     this.updateTasksCounts();
-
-    const tasklist = this.shadowRoot.querySelector(".task-list");
-    tasklist.innerHTML = '';
-
-    tasks.forEach(task => {
-      tasklist.innerHTML += `
-     <article class="task-row ${Number(task.is_complete) === 1 ? 'completed' : ''}" data-id="${task.id}">
-          <button class="task-check"  aria-label="Mark complete" data-id="${task.id}">
-            ${Number(task.is_complete) === 1 ? `
-               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                <polyline points="22 4 12 14.01 9 11.01" />
-              </svg>
-            ` : ''}
-            </button>
-          <div class="task-info">
-            <h3>${task.title}</h3>
-          </div>
-          <div class="task-date">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="3" y1="10" x2="21" y2="10" />
-            </svg>
-            <span>${task.created_at}</span>
-          </div>
-          <div class="task-actions-group">
-            <button class="task-action edit" aria-label="Edit task" data-id="${task.id}"${Number(task.is_complete) === 1 ? 'disabled' : ''}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
-              </svg>
-            </button>
-
-            <button class="task-action delete" aria-label="Delete task" data-id="${task.id}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="3 6 5 6 21 6" />
-                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                <line x1="10" y1="11" x2="10" y2="17" />
-                <line x1="14" y1="11" x2="14" y2="17" />
-              </svg>
-            </button>
-          </div>
-        </article>
-    `
-    });
-    tasklist.querySelectorAll(".delete").forEach(button => {
-      button.addEventListener("click", () => {
-        const taskId = button.dataset.id;
-        this.deleteTask(taskId);
-      });
-    });
-    tasklist.querySelectorAll(".task-check").forEach(button => {
-      button.addEventListener("click", () => {
-        const taskId = button.dataset.id;
-        this.completeTask(taskId);
-      });
-    });
-    tasklist.querySelectorAll(".edit").forEach(button => {
-      button.addEventListener("click", () => {
-        const taskId = button.dataset.id;
-        this.editTask(taskId);
-      });
-    });
+    this.filterTasks();
   }
+
 
   editTask(taskId) {
     const taskRow = this.shadowRoot.querySelector(
