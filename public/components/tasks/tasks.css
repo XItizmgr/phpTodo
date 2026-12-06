@@ -52,13 +52,12 @@
   mix-blend-mode: multiply;
   opacity: 0.9;
 }
-.decor-part{
-   bottom: 10px;
+.decor-part {
+  bottom: 10px;
   right: -60px;
   width: 210px;
-transform: rotate(40deg);
+  transform: rotate(40deg);
   mix-blend-mode: multiply;
-  
 }
 .decor-bottom-left {
   bottom: 10px;
@@ -466,4 +465,9 @@ transform: rotate(40deg);
   background: var(--primary-color, #44503a);
   color: #ffffff;
   border-color: var(--primary-color, #44503a);
+}
+
+.task-row.completed{
+  text-decoration: line-through;
+  opacity: 0.5;
 }

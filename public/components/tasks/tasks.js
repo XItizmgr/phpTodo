@@ -132,8 +132,8 @@ class Tasks extends HTMLElement {
 
     tasks.forEach(task => {
       tasklist.innerHTML += `
-     <article class="task-row" data-id="${task.id}">
-          <button class="task-check" aria-label="Mark complete"></button>
+     <article class="task-row ${Number(task.is_complete) === 1 ? 'completed' : ''}" data-id="${task.id}">
+          <button class="task-check" aria-label="Mark complete" data-id="${task.id}"></button>
           <div class="task-info">
             <h3>${task.title}</h3>
           </div>
@@ -171,9 +171,30 @@ class Tasks extends HTMLElement {
         this.deleteTask(taskId);
       });
     });
+    tasklist.querySelectorAll(".task-check").forEach(button => {
+      button.addEventListener("click", () => {
+        const taskId = button.dataset.id;
+        this.CompleteTask(taskId);
+      });
+    });
+  }
+  async CompleteTask(tasksId) {
+    const formData = new FormData();
+    formData.append("id", tasksId);
+    const response = await fetch("backend/tasks/complete_tasks.php", {
+      method: "POST",
+      body: formData
+    });
+    const result = await response.json();
+    if (result.success) {
+      this.loadTasks();
+    } else {
+      alert(result.message);
+    }
 
 
   }
+
   async deleteTask(taskId) {
     const confirmDelete = confirm("Are you sure you want to delete this task?");
     if (!confirmDelete) {
