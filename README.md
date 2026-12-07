@@ -42,7 +42,7 @@ There are two ways for a user to run this project locally or online.
 
 ## Running Online
 
-Just visit this link \* \*
+Just visit this link *todo.xitizmgr.com *
 
 ## Running locally
 
