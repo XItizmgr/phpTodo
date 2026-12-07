@@ -63,7 +63,7 @@ input {
   position: absolute;
   z-index: 0;
   inset: 75px 0 0;
-  background-image: url("/PhpTodo/public/images/flower.png");
+  background-image: url("/public/images/flower.png");
   background-repeat: no-repeat;
   background-position: -20% 29%;
   background-size: auto 75%;
@@ -304,6 +304,7 @@ input {
     background-size: auto 65%;
   }
 }
+/* for mbl */
 @media (max-width: 550px) {
   .container {
     padding: 20px 0;

@@ -9,7 +9,7 @@ if (!isset($_SESSION['user_id'])) {
 }
 $user_id = $_SESSION['user_id'];
 $query = $connection->prepare(
-    "SELECT id, title, description, is_complete, created_at
+    "SELECT id, title,  is_complete, created_at
      FROM tasks
      WHERE user_id = ?
      ORDER BY created_at DESC"
