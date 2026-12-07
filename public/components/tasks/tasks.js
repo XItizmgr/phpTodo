@@ -138,7 +138,6 @@ class Tasks extends HTMLElement {
   displayTasks(tasks) {
     const tasklist = this.shadowRoot.querySelector(".task-list");
     tasklist.innerHTML = '';
-    
 
     tasks.forEach(task => {
       tasklist.innerHTML += `

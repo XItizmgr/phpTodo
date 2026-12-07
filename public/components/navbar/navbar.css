@@ -68,53 +68,111 @@ nav {
 }
 
 .profile {
-    position: relative;
+  position: relative;
 }
 
 .profile-btn {
-    width: 40px;
-    height: 40px;
-    border: none;
-    border-radius: 50%;
-    background-color: var(--button-primary);
-    color: var(--text-light);
-    font-size: 18px;
-    font-weight: 700;
-    cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--button-primary);
+  color: var(--text-light);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .profile-btn:hover {
-    background-color: var(--button-primary-hover);
+  background-color: var(--button-primary-hover);
 }
 
 .profile-menu {
-    display: none;
-    position: absolute;
-    top: 48px;
-    right: 0;
-    min-width: 120px;
-    padding: 8px;
-    background-color: var(--background-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    z-index: 10;
+  display: none;
+  position: absolute;
+  top: 48px;
+  right: 0;
+  min-width: 120px;
+  padding: 8px;
+  background-color: var(--background-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  z-index: 10;
 }
 .profile-menu.show {
-    display: block;
+  display: block;
 }
 .logout-btn {
-    width: 100%;
-    padding: 10px;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--text-primary);
-    font-family: inherit;
-    font-size: 14px;
-    text-align: left;
-    cursor: pointer;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
 }
 .logout-btn:hover {
-    background-color: var(--button-secondary);
+  background-color: var(--button-secondary);
+}
+@media (max-width: 768px) {
+  nav {
+    width: 90%;
+    padding: 12px 22px;
+  }
+  .nav-lists {
+    gap: 8px;
+  }
+  .nav-list {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .logo {
+    font-size: 18px;
+  }
+}
+@media (max-width: 480px) {
+  header {
+    padding: 6px 0;
+  }
+  nav {
+    width: calc(100% - 24px);
+    padding: 10px 14px;
+    margin: 6px auto;
+    min-height: 48px;
+    max-height: none;
+    border-radius: 30px;
+    gap: 6px;
+  }
+  .logo {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+  .nav-lists {
+    gap: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .nav-list {
+    padding: 7px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .nav-btn {
+    padding: 8px 11px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .profile-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .profile-menu {
+    top: 42px;
+  }
 }
