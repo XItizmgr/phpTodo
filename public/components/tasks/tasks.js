@@ -10,9 +10,9 @@ class Tasks extends HTMLElement {
     this.shadowRoot.innerHTML = `
     <link rel="stylesheet" href="public/components/tasks/tasks.css" />
 <main class="dashboard">
-  <img src="/PhpTodo/public/images/Firefly.png" alt="" class="decor decor-top-left" />
-  <img src="/PhpTodo/public/images/flower-line.png" alt="" class="decor decor-top-right-flower" />
-  <img src="/PhpTodo/public/images/full-leaf.png" alt="" class="decor decor-part" />
+  <img src="/public/images/Firefly.png" alt="" class="decor decor-top-left" />
+  <img src="/public/images/flower-line.png" alt="" class="decor decor-top-right-flower" />
+  <img src="/public/images/full-leaf.png" alt="" class="decor decor-part" />
 
   <section class="page-heading">
     <div class="heading-text">

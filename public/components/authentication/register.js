@@ -5,7 +5,7 @@ class register extends HTMLElement {
   }
   connectedCallback() {
     this.shadowRoot.innerHTML = `
-            <link rel="stylesheet" href="/PhpTodo/public/components/authentication/auth.css" />
+            <link rel="stylesheet" href="/public/components/authentication/auth.css" />
 
 <section class="container">
   <div class="register-container form-container">
@@ -23,7 +23,7 @@ class register extends HTMLElement {
           <p>Start organizing your tasks today.</p>
         </header>
 
-        <form action="/phptodo/backend/authentication/register.php" method="POST" class="login-form">
+        <form action="/backend/authentication/register.php" method="POST" class="login-form">
           <div class="form-group">
             <label for="username">Username</label>
             <div class="input-form">

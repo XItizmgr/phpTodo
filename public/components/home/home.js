@@ -7,7 +7,7 @@ class home extends HTMLElement {
 
   connectedCallback() {
     this.shadowRoot.innerHTML = `
-          <link rel="stylesheet" href="/phptodo/public/components/home/home.css" />
+          <link rel="stylesheet" href="/public/components/home/home.css" />
 
 <main class="home-page">
   <section class="hero">
@@ -17,7 +17,7 @@ class home extends HTMLElement {
     <h1 class="hero-title">PROGRESS<span>.</span></h1>
     <div class="hero-art">
       <div class="hero-art-bg"></div>
-      <img src="/phptodo/public/images/flower-line.png" alt="" class="hero-flower" />
+      <img src="/public/images/flower-line.png" alt="" class="hero-flower" />
       <div class="hero-content">
         <p>
           Organize your daily<br />
@@ -25,7 +25,7 @@ class home extends HTMLElement {
           day with us. XITIZ.
         </p>
         <div class="hero-actions">
-          <a href="/phptodo/register.php" class="btn-primary"> Register </a>
+          <a href="/register.php" class="btn-primary"> Register </a>
         </div>
       </div>
       <div class="hero-tagline">
@@ -38,8 +38,8 @@ class home extends HTMLElement {
         <span></span>
       </div>
 
-      <img src="/phptodo/public/images/full-leaf.png" alt="" class="hero-leaf-top" />
-      <img src="/phptodo/public/images/flower.png" alt="" class="hero-leaf-side" />
+      <img src="/public/images/full-leaf.png" alt="" class="hero-leaf-top" />
+      <img src="/public/images/flower.png" alt="" class="hero-leaf-side" />
     </div>
   </section>
 </main>

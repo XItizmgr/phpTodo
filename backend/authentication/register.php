@@ -83,10 +83,10 @@ if (isset($_POST["register"])) {
         $query->close();
     }
 } else {
-    header("Location: /PhpTodo/index.php");
+    header("Location: /index.php");
     exit();
 }
-header("Location: /PhpTodo/index.php");
+header("Location: /index.php");
 exit();
 
 ?>

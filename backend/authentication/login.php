@@ -41,11 +41,11 @@ if (isset($_POST['login'])) {
         }
         $query->close();
     }
-    header("Location: /PhpTodo/index.php");
+    header("Location: /index.php");
     exit();
 
 } else {
-    header("Location: /PhpTodo/index.php");
+    header("Location: /index.php");
     exit();
 }
 

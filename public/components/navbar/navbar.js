@@ -49,7 +49,7 @@ class Navbar extends HTMLElement {
 
     if (login) {
       login.addEventListener("click", () => {
-        window.location.href = "/PhpTodo/login.php";
+        window.location.href = "/login.php";
       });
     }
 
