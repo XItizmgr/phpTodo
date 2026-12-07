@@ -25,7 +25,7 @@
 }
 .hero-eyebrow {
   position: relative;
-  z-index: 3;
+  z-index: 99;
   margin-bottom: 0;
 }
 
@@ -179,4 +179,249 @@
   transform: rotate(15deg) rotateX(180deg);
   opacity: 0.9;
   pointer-events: none;
+}
+@media (max-width: 1200px) {
+  .hero-title {
+    font-size: clamp(75px, 16vw, 220px);
+  }
+  .hero-art {
+    width: 400px;
+  }
+  .hero-content {
+    left: -300px;
+  }
+
+  .hero-tagline {
+    right: -200px;
+  }
+   .hero-leaf-side {
+    right: -290px;
+  }
+  .hero-leaf-top {
+    left: -300px;
+  }
+}
+
+/* laptop */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: 650px;
+    padding-top: 110px;
+  }
+  .hero-eyebrow span {
+    left: 20px;
+    letter-spacing: 0.7rem;
+  }
+  .hero-art {
+    width: 350px;
+  }
+  .hero-content {
+    left: -200px;
+    top: 260px;
+    width: 320px;
+  }
+  .hero-tagline {
+    right: -150px;
+    top: 260px;
+  }
+  .hero-leaf-top {
+    left: -280px;
+  }
+  .hero-leaf-side {
+    right: -300px;
+  }
+}
+/* for tablets */
+@media (max-width: 850px){
+   .hero {
+    min-height: 650px;
+    padding-top: 110px;
+  }
+  .hero-eyebrow span {
+    left: 20px;
+    letter-spacing: 0.7rem;
+  }
+  .hero-art {
+    width: 370px;
+  }
+  .hero-content {
+    left: -120px;
+    top: 260px;
+    width: 320px;
+  }
+  .hero-tagline {
+    right: -100px;
+    top: 260px;
+  }
+  .hero-leaf-top {
+    left: -200px;
+  }
+  .hero-leaf-side {
+    right: -200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: 50px 18px 40px;
+  }
+
+  .hero-eyebrow span {
+    position: static;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.5rem;
+  }
+
+  .hero-title {
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(40px, 11vw, 52px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .hero-art {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    height: auto;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-flower {
+    left: 50%;
+    width: min(100%, 280px);
+    height: 280px;
+    transform: translateX(-50%);
+  }
+
+  .hero-content {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 320px;
+    margin: 210px auto 0;
+    text-align: center;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-tagline {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: 230px;
+    margin: 25px auto 0;
+  }
+
+  .hero-tagline p {
+    white-space: normal;
+  }
+
+  .hero-leaf-top {
+    top: 0;
+    left: 0;
+    width: 150px;
+  }
+
+  .hero-leaf-side {
+    top: 0;
+    right: 0;
+    width: 150px;
+  }
+}
+@media (max-width: 480px) {
+  .hero {
+    min-height: auto;
+    padding: 50px 18px 40px;
+  }
+
+  .hero-eyebrow span {
+    position: static;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.5rem;
+  }
+
+  .hero-title {
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(40px, 11vw, 52px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .hero-art {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    height: auto;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-flower {
+    left: 50%;
+    width: min(100%, 280px);
+    height: 280px;
+    transform: translateX(-50%);
+  }
+
+  .hero-content {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 320px;
+    margin: 210px auto 0;
+    text-align: center;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-tagline {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    max-width: 230px;
+    margin: 25px auto 0;
+  }
+
+  .hero-tagline p {
+    white-space: normal;
+  }
+
+  .hero-leaf-top {
+    top: 0;
+    left: 0;
+    width: 65px;
+  }
+
+  .hero-leaf-side {
+    top: 0;
+    right: 0;
+    width: 75px;
+  }
 }
