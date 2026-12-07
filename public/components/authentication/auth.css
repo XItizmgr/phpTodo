@@ -239,7 +239,6 @@ input {
   transform: translateY(0);
 }
 
-
 /* For register form */
 
 .register-des {
@@ -287,6 +286,41 @@ input {
 
 /* responsive */
 
-@media (max-width:770px) {
+@media (max-width: 770px) {
+  .form-container {
+    width: calc(100% - 40px);
+  }
 
+  .form-left {
+    width: 35%;
+    padding: 25px;
+  }
+  .form-right {
+    width: 65%;
+    padding: 30px;
+  }
+  .left-img {
+    background-position: center;
+    background-size: auto 65%;
+  }
+}
+@media (max-width: 550px) {
+  .container {
+    padding: 20px 0;
+  }
+  .form-container {
+    width: calc(100% - 30px);
+    min-height: auto;
+    height: auto;
+  }
+  .form-left {
+    display: none;
+  }
+  .form-right {
+    width: 100%;
+    padding: 35px 25px;
+  }
+  .register-container {
+    min-height: auto;
+  }
 }
