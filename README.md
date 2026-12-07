@@ -73,6 +73,8 @@ I made this project for a hackclub program called grandma where grandma gave us 
 
 The asset that was use here are all from pintrest.
 
+And also The challenge said no markup language so i made it all on php but the text.html was just for making me write html a little faster as it will auto complete the closing tag and other suggesting so thank you.
+
 # My thougts
 
 THis was my fist project where i worked with php and mysql to make a dynamic website . 
